@@ -1,0 +1,1 @@
+static int USB_NEW_MESSAGE = -1;

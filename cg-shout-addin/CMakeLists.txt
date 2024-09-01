@@ -1,0 +1,46 @@
+# Configure with [fxsdk build-fx] or [fxsdk build-cg], which provide the
+# toolchain file and module path of the fxSDK
+
+cmake_minimum_required(VERSION 3.15)
+project(MyAddin)
+
+include(GenerateG1A)
+include(GenerateG3A)
+include(Fxconv)
+find_package(Gint 2.9 REQUIRED)
+find_package(JustUI 1.0 REQUIRED)
+
+set(SOURCES
+  src/main.c
+  src/auth.c
+  src/chat.c
+  # ...
+)
+# Shared assets, fx-9860G-only assets and fx-CG-50-only assets
+set(ASSETS
+  # ...
+)
+set(ASSETS_fx
+  # ...
+)
+set(ASSETS_cg
+  # ...
+)
+
+fxconv_declare_assets(${ASSETS} ${ASSETS_fx} ${ASSETS_cg} WITH_METADATA)
+
+add_executable(myaddin ${SOURCES} ${ASSETS} ${ASSETS_${FXSDK_PLATFORM}})
+target_compile_options(myaddin PRIVATE -Wall -Wextra -Os -g)
+target_link_libraries(myaddin JustUI::JustUI Gint::Gint)
+target_link_options(myaddin PRIVATE -Wl,-Map=map)
+
+if("${FXSDK_PLATFORM_LONG}" STREQUAL fx9860G)
+  generate_g1a(TARGET myaddin OUTPUT "MyAddin.g1a"
+    NAME "MyAddin" ICON assets-fx/icon.png)
+elseif("${FXSDK_PLATFORM_LONG}" STREQUAL fxCG50)
+  generate_g3a(TARGET myaddin OUTPUT "cg-shout.g3a"
+    NAME "Shoutbox" ICONS assets-cg/icon-uns.png assets-cg/icon-sel.png)
+elseif("${FXSDK_PLATFORM_LONG}" STREQUAL fx9860G_G3A)
+  generate_g3a(TARGET myaddin OUTPUT "MyAddin-fx.g3a"
+    NAME "MyAddin-fx" ICONS assets-cg/icon-uns.png assets-cg/icon-sel.png)
+endif()
