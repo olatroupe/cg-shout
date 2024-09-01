@@ -1,4 +1,4 @@
-# CG Shout - Planète Casio shoutbox for Casio Graph-90+E
+# CG Shout - Planète Casio shoutbox client for Casio Graph-90+E
 
 CG Shout is a Graph 90+E client for the [Planète Casio](https://www.planet-casio.com/Fr) shoutbox. 
 The add-in communicates via USB to a computer connected to Internet ; a Python script handles the requests and the connection beetween the calculator and the shoutbox.
